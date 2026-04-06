@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "An item available for sale in the store.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "The name of the product." },
+        "description": { "type": "string", "description": "Detailed description of the product." },
+        "price": { "type": "number", "description": "Price of the product in USD." },
+        "category": { "type": "string", "description": "Category the product belongs to." },
+        "image": { "type": "string", "description": "URL of the product image." },
+        "rating": { "type": "number", "description": "Average rating of the product." },
+        "stock": { "type": "number", "description": "Quantity available in stock." },
+        "sellerId": { "type": "string", "description": "UID of the user who is selling this product." }
+      },
+      "required": ["name", "description", "price", "category", "image", "sellerId"]
+    },
+    "User": {
+      "title": "User",
+      "description": "A registered user of the application.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique identifier from Firebase Auth." },
+        "email": { "type": "string", "format": "email", "description": "User's email address." },
+        "displayName": { "type": "string", "description": "User's full name." },
+        "role": { "type": "string", "enum": ["user", "admin"], "description": "User's role." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp when the user was created." }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A purchase made by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "ID of the user who placed the order." },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "productId": { "type": "string" },
+              "name": { "type": "string" },
+              "price": { "type": "number" },
+              "quantity": { "type": "number" },
+              "image": { "type": "string" }
+            },
+            "required": ["productId", "name", "price", "quantity"]
+          },
+          "description": "List of items in the order."
+        },
+        "total": { "type": "number", "description": "Total cost of the order." },
+        "status": { "type": "string", "enum": ["pending", "processing", "shipped", "delivered"], "description": "Current status of the order." },
+        "shippingAddress": {
+          "type": "object",
+          "properties": {
+            "address": { "type": "string" },
+            "city": { "type": "string" },
+            "postalCode": { "type": "string" }
+          },
+          "required": ["address", "city", "postalCode"]
+        },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp when the order was placed." }
+      },
+      "required": ["userId", "items", "total", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "products/{productId}": {
+      "schema": "Product",
+      "description": "Collection of all products."
+    },
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Collection of users."
+    },
+    "orders/{orderId}": {
+      "schema": "Order",
+      "description": "Collection of all orders."
+    }
+  }
+}
